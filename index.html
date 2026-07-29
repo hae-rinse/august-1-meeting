@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8월 1일 약속 정하기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="progress">
+      <span id="progressText">시작</span>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </div>
+
+    <section class="screen active" id="startScreen">
+      <h1>8월 1일,<br />어디서 뭐 먹을래?</h1>
+      <p>지역, 시간, 저녁 메뉴를 선택해 주세요.</p>
+      <button class="primary-btn" onclick="goToStep(1)">약속 정하기</button>
+    </section>
+
+    <section class="screen" id="step1">
+      <h2>이름이나 닉네임을 입력해 주세요.</h2>
+      <input type="text" id="nameInput" placeholder="이름 또는 닉네임" />
+      <button class="primary-btn" onclick="saveName()">다음</button>
+      <button class="back-btn" onclick="goToStep(0)">이전</button>
+    </section>
+
+    <section class="screen" id="step2">
+      <h2>어디에서 만날까요?</h2>
+      <div class="option-list">
+        <button onclick="selectArea('서면')">서면</button>
+        <button onclick="selectArea('동래')">동래</button>
+        <button onclick="selectArea('구서')">구서</button>
+        <button onclick="selectArea('부산대')">부산대</button>
+        <button onclick="showOther('area')">기타</button>
+      </div>
+      <div class="other-box" id="areaOtherBox">
+        <input type="text" id="areaOtherInput" placeholder="지역 직접 입력" />
+        <button class="primary-btn" onclick="saveOtherArea()">확인</button>
+      </div>
+      <button class="back-btn" onclick="goToStep(1)">이전</button>
+    </section>
+
+    <section class="screen" id="step3">
+      <h2>몇 시에 만날까요?</h2>
+      <div class="option-list">
+        <button onclick="selectTime('오후 5시')">오후 5시</button>
+        <button onclick="selectTime('오후 6시')">오후 6시</button>
+        <button onclick="selectTime('오후 7시')">오후 7시</button>
+        <button onclick="showOther('time')">기타</button>
+      </div>
+      <div class="other-box" id="timeOtherBox">
+        <input type="text" id="timeOtherInput" placeholder="시간 직접 입력" />
+        <button class="primary-btn" onclick="saveOtherTime()">확인</button>
+      </div>
+      <button class="back-btn" onclick="goToStep(2)">이전</button>
+    </section>
+
+    <section class="screen" id="step4">
+      <h2>저녁으로 무엇을 먹을까요?</h2>
+      <div class="option-list menu-list">
+        <button onclick="toggleMenu('한식', this)">한식</button>
+        <button onclick="toggleMenu('중식', this)">중식</button>
+        <button onclick="toggleMenu('일식', this)">일식</button>
+        <button onclick="toggleMenu('양식', this)">양식</button>
+        <button onclick="toggleMenu('고기', this)">고기</button>
+        <button onclick="toggleMenu('술집', this)">술집</button>
+        <button onclick="showOther('menu')">기타</button>
+      </div>
+      <div class="other-box" id="menuOtherBox">
+        <input type="text" id="menuOtherInput" placeholder="메뉴 직접 입력" />
+        <button class="primary-btn" onclick="saveOtherMenu()">추가</button>
+      </div>
+      <button class="primary-btn" onclick="finishMenu()">선택 완료</button>
+      <button class="back-btn" onclick="goToStep(3)">이전</button>
+    </section>
+
+    <section class="screen" id="step5">
+      <h2>추가로 알려줄 내용이 있나요?</h2>
+      <textarea id="commentInput" placeholder="못 먹는 음식, 알레르기, 가고 싶은 식당, 늦을 가능성 등"></textarea>
+      <button class="primary-btn" onclick="saveComment()">다음</button>
+      <button class="light-btn" onclick="skipComment()">건너뛰기</button>
+      <button class="back-btn" onclick="goToStep(4)">이전</button>
+    </section>
+
+    <section class="screen" id="step6">
+      <h2>선택한 내용을 확인해 주세요.</h2>
+      <div class="summary" id="summaryBox"></div>
+      <button class="primary-btn" onclick="submitAnswer()">최종 제출</button>
+      <button class="light-btn" onclick="showEditChoices()">수정하기</button>
+      <div class="edit-box" id="editBox">
+        <button onclick="goToStep(1)">이름 수정</button>
+        <button onclick="goToStep(2)">지역 수정</button>
+        <button onclick="goToStep(3)">시간 수정</button>
+        <button onclick="goToStep(4)">메뉴 수정</button>
+        <button onclick="goToStep(5)">의견 수정</button>
+      </div>
+      <button class="back-btn" onclick="goToStep(5)">이전</button>
+    </section>
+
+    <section class="screen" id="step7">
+      <h2>약속 응답이 완료되었습니다!</h2>
+      <p>8월 1일에 만나요.</p>
+      <div class="summary" id="completeBox"></div>
+      <button class="primary-btn" onclick="showResult()">결과 확인</button>
+      <button class="light-btn" onclick="restart()">처음으로</button>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <h2>내가 선택한 결과</h2>
+      <div class="summary" id="resultBox"></div>
+      <button class="primary-btn" onclick="goToStep(7)">돌아가기</button>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

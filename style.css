@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  background: #eef3f8;
+  color: #222;
+}
+
+.app {
+  width: min(100%, 430px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress {
+  height: 44px;
+  margin-bottom: 20px;
+}
+
+#progressText {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #667085;
+  text-align: center;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e1e7ef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progressFill {
+  width: 0;
+  height: 100%;
+  background: #2f80ed;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.screen {
+  display: none;
+  min-height: calc(100vh - 100px);
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 34px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 28px;
+  font-size: 25px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+p {
+  text-align: center;
+  color: #667085;
+  line-height: 1.6;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cfd8e3;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 17px;
+  outline: none;
+}
+
+textarea {
+  min-height: 150px;
+  resize: none;
+}
+
+button {
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  margin-top: 16px;
+  background: #2f80ed;
+  color: white;
+}
+
+.light-btn {
+  margin-top: 10px;
+  background: #edf3fb;
+  color: #2f80ed;
+}
+
+.back-btn {
+  margin-top: 10px;
+  background: transparent;
+  color: #667085;
+}
+
+.option-list {
+  display: grid;
+  gap: 12px;
+}
+
+.option-list button,
+.edit-box button {
+  background: #f3f6fa;
+  color: #222;
+  border: 1px solid #dce3ec;
+}
+
+.option-list button.selected {
+  background: #2f80ed;
+  color: #fff;
+  border-color: #2f80ed;
+}
+
+.other-box,
+.edit-box {
+  display: none;
+  margin-top: 14px;
+}
+
+.other-box.active,
+.edit-box.active {
+  display: block;
+}
+
+.other-box button,
+.edit-box button {
+  margin-top: 10px;
+}
+
+.summary {
+  background: #f6f8fb;
+  border: 1px solid #dce3ec;
+  border-radius: 16px;
+  padding: 18px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.summary strong {
+  color: #111827;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
